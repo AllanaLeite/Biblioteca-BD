@@ -17,8 +17,8 @@ namespace Biblioteca
 
         public ControlMenu()
         {
-            controleLivro     = new ControlLivro();
-            controleAutor     = new ControlAutor();
+            controleLivro = new ControlLivro();
+            controleAutor = new ControlAutor();
             controleCategoria = new ControlCategoria();
         }//fim do construtor
 
@@ -31,7 +31,7 @@ namespace Biblioteca
 
         public int ModificarOpcaoGeral
         {
-            get { return opcaoGeral;}
+            get { return opcaoGeral; }
             set { opcaoGeral = value; }
         }//fim do getSet
 
@@ -39,11 +39,11 @@ namespace Biblioteca
         public void MostrarMenu()
         {
             Console.Clear();//Limpar o console
-            Console.WriteLine("\n\n Menu Principal \n\n"        + 
+            Console.WriteLine("\n\n Menu Principal \n\n" +
                               "Escolha uma das opções abaixo: " +
-                              "\n0. Sair"                       +
-                              "\n1. Livro"                      +
-                              "\n2. Autor"                      +
+                              "\n0. Sair" +
+                              "\n1. Livro" +
+                              "\n2. Autor" +
                               "\n3. Categoria");
             ModificarOpcaoPrincipal = Convert.ToInt32(Console.ReadLine());
         }//fim do método
@@ -84,8 +84,9 @@ namespace Biblioteca
                              "\n0. Voltar ao menu anterior" +
                              "\n1. Cadastrar" +
                              "\n2. Consultar" +
-                             "\n3. Atualizar" +
-                             "\n4. Excluir");
+                             "\n3. Consultar por Código" +
+                             "\n4. Atualizar" +
+                             "\n5. Excluir");
             ModificarOpcaoGeral = Convert.ToInt32(Console.ReadLine());//Coleto a opção do usuário
         }//fim do método
 
@@ -103,9 +104,6 @@ namespace Biblioteca
                     case 1:
                         Console.WriteLine("\nCadastrar\n");
                         //Pegar os dados do livro
-                        Console.WriteLine("\nInforme o código do livro: ");
-                        int codigo = Convert.ToInt32(Console.ReadLine());
-
                         Console.WriteLine("\nInforme o ISBN do livro: ");
                         long ISBN = Convert.ToInt64(Console.ReadLine());
 
@@ -121,9 +119,7 @@ namespace Biblioteca
                         Console.WriteLine("\nInforme a Categoria do Livro: ");
                         int codigoCategoria = Convert.ToInt32(Console.ReadLine());
                         //Chamar o livro
-                        this.controleLivro = new ControlLivro(codigo, ISBN, titulo, ano, editora, codigoCategoria);
-                        //Finaliza
-                        Console.WriteLine("Cadastrado com sucesso!!!!!!!");
+                        this.controleLivro = new ControlLivro(ISBN, titulo, ano, editora, codigoCategoria);
                         break;
                     case 2:
                         Console.WriteLine("\nConsultar");
@@ -131,23 +127,17 @@ namespace Biblioteca
                         this.controleLivro.Imprimir();
                         break;
                     case 3:
-                        Console.WriteLine("\nAtualizar");
-                        Console.WriteLine("\nInforme qual dos campos abaixo você deseja atualizar: " +
-                                          "\n1. Título" +
-                                          "\n2. Ano" +
-                                          "\n3. Editora" +
-                                          "\n4. Categoria");
-                        int opcao = Convert.ToInt32(Console.ReadLine());
-                        //Coletando o dado para atualizar
-                        Console.WriteLine("Informe o novo dado: ");
-                        string dado = Console.ReadLine();
-                        //Atualizando...
-                        this.controleLivro.Atualizar(opcao, dado);
+                        Console.WriteLine("\nConsultar Livro por código");
+                        this.controleLivro.ConsultarPorCodigo();
                         break;
                     case 4:
-                        Console.WriteLine("\nExcluir");
-                        this.controleLivro = new ControlLivro();//Zerando todos os dados - Exclui
-                        Console.WriteLine("Dado Excluido com Sucesso!!!");
+                        Console.WriteLine("\nAtualizar");
+                        //Executar a operação
+                        this.controleLivro.Atualizar();
+                        break;
+                    case 5:
+                        Console.WriteLine("\nExcluir!");
+                        this.controleLivro.Excluir();
                         break;
                     default:
                         Console.WriteLine("Opção Escolhida não é válida! Tente Novamente!");
@@ -170,36 +160,30 @@ namespace Biblioteca
                     case 1:
                         Console.WriteLine("Cadastrar Autor");
                         //Coletando os dados
-                        Console.WriteLine("Informe o código: ");
-                        int codigo = Convert.ToInt32(Console.ReadLine());
                         Console.WriteLine("Informe o nome do autor: ");
                         string nome = Console.ReadLine();
                         Console.WriteLine("Informe a sua nacionalidade: ");
                         string nacionalidade = Console.ReadLine();
                         //Criar o construtor
-                        this.controleAutor = new ControlAutor(codigo, nome, nacionalidade);
-                        Console.WriteLine("Cadastrado com sucesso!");
+                        this.controleAutor = new ControlAutor(nome, nacionalidade);
+
                         break;
                     case 2:
                         Console.WriteLine("\nConsultar Autor");
                         this.controleAutor.Imprimir();
                         break;
                     case 3:
-                        Console.WriteLine("\nAtualizar");
-                        Console.WriteLine("\nInforme o que deseja atualizar: " +
-                                          "\n1. Nome" +
-                                          "\n2. Nacionalidade");
-                        int opcao = Convert.ToInt32(Console.ReadLine());
-                        //Pegar o novo dado
-                        Console.WriteLine("Informe o novo dado: ");
-                        string dado = Console.ReadLine();
-                        //Executar a operação
-                        this.controleAutor.Atualizar(opcao, dado);
+                        Console.WriteLine("\nConsultar Autor por código");
+                        this.controleAutor.ConsultarPorCodigo();
                         break;
                     case 4:
+                        Console.WriteLine("\nAtualizar");
+                        //Executar a operação
+                        this.controleAutor.Atualizar();
+                        break;
+                    case 5:
                         Console.WriteLine("\nExcluir!");
-                        this.controleAutor = new ControlAutor();
-                        Console.WriteLine("\nExcluido!!!!!");
+                        this.controleAutor.Excluir();
                         break;
                     default:
                         Console.WriteLine("Opção escolhida não existe!");
@@ -223,29 +207,28 @@ namespace Biblioteca
                     case 1:
                         Console.WriteLine("Cadastrar Categoria");
                         //Solicitar os dados
-                        Console.WriteLine("Informe o código: ");
-                        int codigo = Convert.ToInt32(Console.ReadLine());
                         Console.WriteLine("Informe a descrição: ");
                         string descricao = Console.ReadLine();
                         //Criar a estrutura
-                        this.controleCategoria = new ControlCategoria(codigo, descricao);
-                        Console.WriteLine("Cadastrado com sucesso!");
+                        this.controleCategoria = new ControlCategoria(descricao);
                         break;
                     case 2:
                         Console.WriteLine("Consultar Categoria");
                         this.controleCategoria.Imprimir();
                         break;
                     case 3:
-                        Console.WriteLine("Atualizar Categoria");
-                        Console.WriteLine("Informe o novo título de categoria");
-                        string categoria = Console.ReadLine();
-                        //Executando o método
-                        this.controleCategoria.Atualizar(categoria);
-                        Console.WriteLine("Atualizado com sucesso!");
+                        Console.WriteLine("Consultar Categoria por Código");
+                        this.controleCategoria.ConsultarPorCodigo();
                         break;
                     case 4:
-                        this.controleCategoria = new ControlCategoria();
-                        Console.WriteLine("Excluído com sucesso!");
+                        Console.WriteLine("Atualizar Categoria");
+                        //Executando o método
+                        this.controleCategoria.Atualizar();
+                        break;
+                    case 5:
+                        Console.WriteLine("Excluir Categoria");
+                        //Executando o método
+                        this.controleCategoria.Excluir();
                         break;
                     default:
                         Console.WriteLine("Código informado não é válido!");

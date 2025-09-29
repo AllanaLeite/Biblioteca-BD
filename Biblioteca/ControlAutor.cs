@@ -4,43 +4,84 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
+
 namespace Biblioteca
 {
     class ControlAutor
     {
         private Autor autor;
+        private DAOAutor dao;
 
         public ControlAutor()
         {
             autor = new Autor();
-        }//fim do construtor
+        }// fim construtor
 
-        public ControlAutor(int codigo, string nome, string nacionalidade)
+        public ControlAutor(string nome, string nacionalidade)
         {
-            autor = new Autor(codigo, nome, nacionalidade);
-        }//fim do construtor
+            this.dao = new DAOAutor();
+            this.dao.Inserir(nome, nacionalidade);
+        }// fim construtor
 
         public void Imprimir()
         {
-            Console.WriteLine(autor.Imprimir());
-        }//fim do imprimir
+            this.dao = new DAOAutor();
+            Console.WriteLine(this.dao.ConsultarTudo());
+        }// fim imprimir
 
-        public void Atualizar(int opcao, string dado)
+        public void ConsultarPorCodigo()
         {
-            switch (opcao)
+            this.dao = new DAOAutor();
+            Console.WriteLine("Informe o código que deseja buscar: ");
+            int codigo = Convert.ToInt32(Console.ReadLine());
+            Console.WriteLine(this.dao.ConsultarPorCodigo(codigo));
+        }// fim consulta por código
+
+        public void Atualizar()
+        {
+            this.dao = new DAOAutor();
+            Console.WriteLine("Escolha o que deseja atualizar: " +
+                              "\n1. Nome" +
+                              "\n2. Nacionalidade");
+
+            int escolha = Convert.ToInt32(Console.ReadLine());
+
+            switch (escolha)
             {
                 case 1:
-                    this.autor.ModificarNome = dado;
-                    Console.WriteLine("Nome atualizado com sucesso!");
+                    Console.WriteLine("\n\nAtualizar nome");
+                    Console.WriteLine("Informe o código que deseja atualizar:");
+                    int codigo1 = Convert.ToInt32(Console.ReadLine());
+
+                    Console.WriteLine("Informe o novo nome: ");
+                    string nome = Console.ReadLine();
+
+                    Console.WriteLine(this.dao.Atualizar(codigo1, "nome", nome));
                     break;
+
                 case 2:
-                    this.autor.ModificarNacionalidade = dado;
-                    Console.WriteLine("Nacionalidade atualizada com sucesso!");
+                    Console.WriteLine("\n\nAtualizar nacionalidade");
+                    Console.WriteLine("Informe o código que deseja atualizar:");
+                    int codigo2 = Convert.ToInt32(Console.ReadLine());
+
+                    Console.WriteLine("Informe a nova nacionalidade: ");
+                    string nacionalidade = Console.ReadLine();
+
+                    Console.WriteLine(this.dao.Atualizar(codigo2, "nacionalidade", nacionalidade));
                     break;
+
                 default:
-                    Console.WriteLine("Opção não é válida!");
+                    Console.WriteLine("Impossível atualizar, escolha inválida!");
                     break;
-            }//fim do escolha
-        }//fim do método atualizar
-    }//fim da classe
-}//fim do projeto
+            }
+        }// fim atualizar
+
+        public void Excluir()
+        {
+            this.dao = new DAOAutor();
+            Console.WriteLine("Informe o código que deseja excluir: ");
+            int codigo = Convert.ToInt32(Console.ReadLine());
+            Console.WriteLine(this.dao.Deletar(codigo));
+        }// fim excluir
+    }// fim classe
+}// fim projeto
